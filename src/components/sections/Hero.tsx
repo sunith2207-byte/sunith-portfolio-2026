@@ -92,30 +92,28 @@ export const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              Senior SEO Strategist · Bengaluru
+              Sunith Ramachandra · Senior AEO Lead · Bengaluru
             </motion.p>
 
-            <div className="mb-5">
-              <motion.p
-                className="text-gray-400 text-base md:text-xl italic font-light mb-1"
+            <h1 className="mb-5">
+              <motion.span
+                className="block text-gray-400 text-base md:text-xl italic font-light mb-1"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
                 Hi, I build
-              </motion.p>
-
-              <motion.h1
-                className="text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tight text-white"
+              </motion.span>
+              <motion.span
+                className="block text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tight text-white"
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 growth
-              </motion.h1>
-
-              <motion.h1
-                className="text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tight text-white"
+              </motion.span>
+              <motion.span
+                className="block text-5xl md:text-6xl lg:text-7xl font-black leading-none tracking-tight text-white"
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -124,8 +122,8 @@ export const Hero = () => {
                 <span className="text-purple-500">AI</span>
                 <span className="text-white"> + </span>
                 <span className="text-purple-500">SEO</span>
-              </motion.h1>
-            </div>
+              </motion.span>
+            </h1>
 
             <motion.p
               className="text-gray-400 text-sm md:text-base leading-relaxed max-w-md mb-8"
@@ -133,7 +131,7 @@ export const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
             >
-              I help B2B, B2C & D2C brands get discovered in Google Search and AI platforms like Google AI Overviews, ChatGPT & Perplexity — through technical SEO, AI-ready content, and scalable automation systems.
+              I help B2B, B2C & D2C brands get discovered in Google Search and in AI answers from Google AI Overviews, ChatGPT & Perplexity — through technical SEO, AI-ready content, and scalable automation systems.
             </motion.p>
 
             <motion.div
@@ -142,22 +140,22 @@ export const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9 }}
             >
-              <motion.button
+              <motion.a
+                href="#projects"
                 className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs tracking-widest uppercase rounded-full transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
               >
                 View My Work
-              </motion.button>
-              <motion.button
+              </motion.a>
+              <motion.a
+                href="#contact"
                 className="px-6 py-3 border border-white/20 hover:border-purple-500 hover:bg-purple-500/10 text-white font-bold text-xs tracking-widest uppercase rounded-full transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Contact Me
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             <motion.div

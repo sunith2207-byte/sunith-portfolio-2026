@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const Footer = () => {
   return (
     <footer className="border-t border-white/10 bg-black/20 backdrop-blur-sm py-12">
@@ -13,6 +15,12 @@ export const Footer = () => {
         </div>
 
         <div className="flex items-center gap-8">
+          <Link href="/blog" className="text-sm text-white/50 hover:text-white transition-colors">
+            Blog
+          </Link>
+          <a href="/rss.xml" className="text-sm text-white/50 hover:text-white transition-colors">
+            RSS
+          </a>
           <a
             href="https://www.linkedin.com/in/sunith-ramachandra/"
             target="_blank"

@@ -140,7 +140,7 @@ export const Contact = () => {
 
               {status === "success" && (
                 <p className="text-emerald-400 text-sm text-center">
-                  ✓ Message sent! I'll get back to you soon.
+                  ✓ Message sent! I&apos;ll get back to you soon.
                 </p>
               )}
               {status === "error" && (

@@ -1,13 +1,15 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, useScroll } from "framer-motion";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/#about" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Skills", href: "/#skills" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export const Header = () => {
@@ -31,28 +33,28 @@ export const Header = () => {
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a href="#" className="text-xl font-bold tracking-tighter text-gradient">
+        <Link href="/" className="text-xl font-bold tracking-tighter text-gradient">
           Sunith.<span className="text-white">dev</span>
-        </a>
+        </Link>
         
         <nav className="hidden md:flex items-center gap-8 bg-white/5 px-6 py-2 rounded-full border border-white/10 backdrop-blur-sm">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               className="text-sm font-medium text-white/70 hover:text-white transition-colors"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </nav>
         
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-full bg-white text-black hover:bg-neutral-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:scale-105 active:scale-95"
         >
-          Let's Talk
-        </a>
+          Let&apos;s Talk
+        </Link>
 
         {/* Mobile Menu Button - simplified for elegance */}
         <button className="md:hidden text-white p-2">

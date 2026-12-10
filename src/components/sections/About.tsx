@@ -50,11 +50,12 @@ const CarouselTrack = () => {
 };
 
 const experiences = [
-  { title: "Senior SEO Strategist", company: "Upload Digital", period: "Feb 2023 – Present", duration: "3 yrs 3 mos", location: "Bengaluru, Karnataka", desc: "Scaling SEO programs across brands, building AI Agents to automate audits and reporting, working alongside performance and content teams to drive results that stick.", accent: "#22d3ee", angle: -90 },
-  { title: "SEO Specialist", company: "Multiple Companies", period: "Oct 2019 – Feb 2023", duration: "3 yrs 5 mos", location: "Greater Bengaluru Area", desc: "Consulted across B2B, D2C, and sustainability brands — building organic growth engines, automating GA4 reporting, architecting internal linking systems that scaled.", accent: "#a855f7", angle: -18 },
-  { title: "Social Media Executive", company: "Adverb Inc.", period: "Apr 2019 – Jul 2019", duration: "4 mos", location: "Bengaluru", desc: "Ran performance campaigns on Facebook and Instagram, shaped content strategy, and wrote social copy that drove engagement.", accent: "#f59e0b", angle: 54 },
-  { title: "Digital Marketing Executive", company: "Infiniti Research Ltd.", period: "Feb 2017 – Mar 2018", duration: "1 yr 2 mos", location: "Bangalore Urban, Karnataka", desc: "Executed digital marketing campaigns and developed foundational skills in SEO and performance marketing.", accent: "#10b981", angle: 126 },
-  { title: "Assistant Editor", company: "siliconindia", period: "Mar 2014 – May 2016", duration: "2 yrs 3 mos", location: "Greater Bengaluru Area", desc: "Editorial content creation and management for a leading tech publication.", accent: "#6366f1", angle: 198 },
+  { title: "Senior AEO Lead", company: "Zensciences", period: "May 2026 – Present", duration: "Current", location: "Bengaluru, Karnataka", desc: "Leading Answer Engine Optimization for B2B technology and enterprise brands: AI visibility baseline audits across ChatGPT, Perplexity, Gemini and Google AI Overviews, technical SEO, structured data, and AI-ready content programs.", accent: "#ec4899", angle: -90 },
+  { title: "Senior SEO Strategist", company: "Upload Digital", period: "Feb 2023 – May 2026", duration: "3 yrs 3 mos", location: "Bengaluru, Karnataka", desc: "Scaled SEO programs across brands, built AI Agents to automate audits and reporting, and worked alongside performance and content teams to drive results that stick.", accent: "#22d3ee", angle: -30 },
+  { title: "SEO Specialist", company: "Multiple Companies", period: "Oct 2019 – Feb 2023", duration: "3 yrs 5 mos", location: "Greater Bengaluru Area", desc: "Consulted across B2B, D2C, and sustainability brands — building organic growth engines, automating GA4 reporting, architecting internal linking systems that scaled.", accent: "#a855f7", angle: 30 },
+  { title: "Social Media Executive", company: "Adverb Inc.", period: "Apr 2019 – Jul 2019", duration: "4 mos", location: "Bengaluru", desc: "Ran performance campaigns on Facebook and Instagram, shaped content strategy, and wrote social copy that drove engagement.", accent: "#f59e0b", angle: 90 },
+  { title: "Digital Marketing Executive", company: "Infiniti Research Ltd.", period: "Feb 2017 – Mar 2018", duration: "1 yr 2 mos", location: "Bangalore Urban, Karnataka", desc: "Executed digital marketing campaigns and developed foundational skills in SEO and performance marketing.", accent: "#10b981", angle: 150 },
+  { title: "Assistant Editor", company: "siliconindia", period: "Mar 2014 – May 2016", duration: "2 yrs 3 mos", location: "Greater Bengaluru Area", desc: "Editorial content creation and management for a leading tech publication.", accent: "#6366f1", angle: 210 },
 ];
 
 const education = [
@@ -63,9 +64,9 @@ const education = [
   { school: "New Horizon Degree College", degree: "B.A. Journalism", year: "2011–2014" },
 ];
 
-const certifications = ["Google Ads Search Certification", "AI-Powered Performance Ads Certification", "Google Display Ads"];
+const certifications = ["Claude Certification (Anthropic)", "Google Ads Search Certification", "AI-Powered Performance Ads Certification", "Google Display Ads"];
 
-const skills = ["Generative Search", "AI Agents", "AI Automation Strategy", "Technical SEO", "Python", "Claude Code", "ChatGPT", "SEO Strategy & Execution", "GA4", "Ahrefs", "Content Systems", "Performance Marketing", "B2B / B2C / D2C", "Make.com"];
+const skills = ["Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "Generative Search", "AI Agents", "AI Automation Strategy", "Technical SEO", "Python", "Claude Code", "ChatGPT", "SEO Strategy & Execution", "GA4", "Ahrefs", "Content Systems", "Performance Marketing", "B2B / B2C / D2C", "Make.com"];
 
 const AnimatedCard = ({ children, delay = 0, direction = "up" }: { children: React.ReactNode; delay?: number; direction?: "up" | "left" | "fade" | "pop" }) => {
   const ref = useRef(null);
