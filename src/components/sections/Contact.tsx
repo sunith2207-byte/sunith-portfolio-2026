@@ -41,11 +41,11 @@ export const Contact = () => {
       <div className="relative z-10 max-w-4xl mx-auto px-8">
 
         <div className="text-center mb-16">
-          <p className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-4">Get In Touch</p>
-          <h2 className="text-5xl md:text-6xl font-black text-white leading-none tracking-tight">
+          <h2 className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-4">How can you contact Sunith?</h2>
+          <p className="text-5xl md:text-6xl font-black text-white leading-none tracking-tight">
             Let&apos;s{" "}
             <span className="text-purple-500">Connect</span>
-          </h2>
+          </p>
           <p className="text-gray-400 mt-4 text-base max-w-md mx-auto">
             Have a project in mind or want to explore how AI can scale your marketing?
           </p>

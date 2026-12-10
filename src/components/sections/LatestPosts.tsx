@@ -12,10 +12,10 @@ export const LatestPosts = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-end justify-between mb-10 gap-4 flex-wrap">
           <div>
-            <p className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-3">Writing</p>
-            <h2 className="text-4xl md:text-5xl font-black text-white leading-none tracking-tight">
+            <h2 className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-3">What does Sunith write about?</h2>
+            <p className="text-4xl md:text-5xl font-black text-white leading-none tracking-tight">
               Notes on <span className="text-purple-500">AEO</span>{" "}&amp; AI search
-            </h2>
+            </p>
           </div>
           <Link href="/blog" className="text-sm text-purple-400 hover:text-purple-300 tracking-widest uppercase">
             All posts →

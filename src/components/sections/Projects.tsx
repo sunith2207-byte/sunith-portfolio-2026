@@ -77,12 +77,12 @@ const Desktop3DCarousel = () => {
 
       <div className="mb-12 flex items-end justify-between">
         <div>
-          <p className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-3">Portfolio</p>
-          <h2 className="text-5xl lg:text-6xl font-black text-white leading-none tracking-tight">
+          <h2 id="projects-heading" className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-3">What AI SEO projects has Sunith built?</h2>
+          <p className="text-5xl lg:text-6xl font-black text-white leading-none tracking-tight">
             FEATURED
             <br />
             <span style={{ color: projects[activeIndex].accent }} className="transition-colors duration-500">PROJECTS</span>
-          </h2>
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: paused ? "#6b7280" : projects[activeIndex].accent }} animate={paused ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1, repeat: Infinity }} />
@@ -175,11 +175,11 @@ const MobileCarousel = () => {
   return (
     <div onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
       <div className="mb-8">
-        <p className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-2">Portfolio</p>
-        <h2 className="text-4xl font-black text-white leading-none tracking-tight">
+        <h2 id="projects-heading" className="text-xs text-gray-500 tracking-[0.4em] uppercase mb-2">What AI SEO projects has Sunith built?</h2>
+        <p className="text-4xl font-black text-white leading-none tracking-tight">
           FEATURED<br />
           <span style={{ color: project.accent }} className="transition-colors duration-500">PROJECTS</span>
-        </h2>
+        </p>
       </div>
 
       <div className="flex justify-between items-center mb-4">
@@ -241,7 +241,7 @@ export const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="relative py-16 md:py-24 bg-[#06080f] overflow-hidden">
+    <section id="projects" aria-labelledby="projects-heading" className="relative py-16 md:py-24 bg-[#06080f] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {isMobile ? <MobileCarousel /> : <Desktop3DCarousel />}
       </div>

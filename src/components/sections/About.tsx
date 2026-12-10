@@ -2,6 +2,7 @@
 
 import { motion, useInView, useAnimationFrame } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { experiences, education, certifications, topSkills as skills } from "@/lib/profile-data";
 
 const cards = [
   { category: "AI SEO SYSTEMS", title: "AI COMPETITOR ANALYSIS", description: "Built an AI system that auto-collects Google results, analyses ranking pages, and generates structured insights to find opportunities", accent: "#22d3ee" },
@@ -35,11 +36,15 @@ const CarouselTrack = () => {
     <div className="overflow-hidden w-full" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div ref={trackRef} className="flex gap-4 w-max" style={{ willChange: "transform" }}>
         {doubled.map((card, i) => (
-          <div key={i} className="relative flex-shrink-0 w-[280px] h-56 rounded-2xl border p-5 flex flex-col justify-between cursor-pointer group" style={{ background: "rgba(0,0,0,0.55)", borderColor: `${card.accent}30` }}>
+          <div key={i} aria-hidden={i >= cards.length ? true : undefined} className="relative flex-shrink-0 w-[280px] h-56 rounded-2xl border p-5 flex flex-col justify-between cursor-pointer group" style={{ background: "rgba(0,0,0,0.55)", borderColor: `${card.accent}30` }}>
             <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: `radial-gradient(circle at 50% 0%, ${card.accent}18 0%, transparent 70%)` }} />
             <div>
               <p className="text-[10px] font-bold tracking-[0.25em] uppercase mb-2" style={{ color: card.accent }}>{card.category}</p>
-              <h3 className="text-white text-base font-black tracking-tight leading-tight">{card.title}</h3>
+              {i < cards.length ? (
+                <h4 className="text-white text-base font-black tracking-tight leading-tight">{card.title}</h4>
+              ) : (
+                <p className="text-white text-base font-black tracking-tight leading-tight">{card.title}</p>
+              )}
             </div>
             <p className="text-gray-400 text-xs leading-relaxed">{card.description}</p>
           </div>
@@ -48,25 +53,6 @@ const CarouselTrack = () => {
     </div>
   );
 };
-
-const experiences = [
-  { title: "Senior AEO Lead", company: "Zensciences", period: "May 2026 – Present", duration: "Current", location: "Bengaluru, Karnataka", desc: "Leading Answer Engine Optimization for B2B technology and enterprise brands: AI visibility baseline audits across ChatGPT, Perplexity, Gemini and Google AI Overviews, technical SEO, structured data, and AI-ready content programs.", accent: "#ec4899", angle: -90 },
-  { title: "Senior SEO Strategist", company: "Upload Digital", period: "Feb 2023 – May 2026", duration: "3 yrs 3 mos", location: "Bengaluru, Karnataka", desc: "Scaled SEO programs across brands, built AI Agents to automate audits and reporting, and worked alongside performance and content teams to drive results that stick.", accent: "#22d3ee", angle: -30 },
-  { title: "SEO Specialist", company: "Multiple Companies", period: "Oct 2019 – Feb 2023", duration: "3 yrs 5 mos", location: "Greater Bengaluru Area", desc: "Consulted across B2B, D2C, and sustainability brands — building organic growth engines, automating GA4 reporting, architecting internal linking systems that scaled.", accent: "#a855f7", angle: 30 },
-  { title: "Social Media Executive", company: "Adverb Inc.", period: "Apr 2019 – Jul 2019", duration: "4 mos", location: "Bengaluru", desc: "Ran performance campaigns on Facebook and Instagram, shaped content strategy, and wrote social copy that drove engagement.", accent: "#f59e0b", angle: 90 },
-  { title: "Digital Marketing Executive", company: "Infiniti Research Ltd.", period: "Feb 2017 – Mar 2018", duration: "1 yr 2 mos", location: "Bangalore Urban, Karnataka", desc: "Executed digital marketing campaigns and developed foundational skills in SEO and performance marketing.", accent: "#10b981", angle: 150 },
-  { title: "Assistant Editor", company: "siliconindia", period: "Mar 2014 – May 2016", duration: "2 yrs 3 mos", location: "Greater Bengaluru Area", desc: "Editorial content creation and management for a leading tech publication.", accent: "#6366f1", angle: 210 },
-];
-
-const education = [
-  { school: "GrowthSchool", degree: "AI-Powered Performance Marketing", year: "2025" },
-  { school: "Web Marketing Academy", degree: "Digital Marketing Certification", year: "2018–2019" },
-  { school: "New Horizon Degree College", degree: "B.A. Journalism", year: "2011–2014" },
-];
-
-const certifications = ["Claude Certification (Anthropic)", "Google Ads Search Certification", "AI-Powered Performance Ads Certification", "Google Display Ads"];
-
-const skills = ["Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "Generative Search", "AI Agents", "AI Automation Strategy", "Technical SEO", "Python", "Claude Code", "ChatGPT", "SEO Strategy & Execution", "GA4", "Ahrefs", "Content Systems", "Performance Marketing", "B2B / B2C / D2C", "Make.com"];
 
 const AnimatedCard = ({ children, delay = 0, direction = "up" }: { children: React.ReactNode; delay?: number; direction?: "up" | "left" | "fade" | "pop" }) => {
   const ref = useRef(null);
@@ -112,9 +98,9 @@ const CircularTimeline = () => {
 
   return (
     <div ref={ref} className="w-full">
-      <motion.p className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-8 md:mb-12" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.5 }}>
-        Experience
-      </motion.p>
+      <motion.h3 className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-8 md:mb-12" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.5 }}>
+        Where has Sunith worked?
+      </motion.h3>
 
       <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
@@ -187,12 +173,15 @@ const CircularTimeline = () => {
           </div>
         </div>
 
+        <div className="w-full">
+        {experiences.map((exp, idx) => (
         <motion.div
-          key={active}
+          key={idx}
+          hidden={idx !== active}
           className="relative rounded-2xl border p-6 bg-black/50 backdrop-blur-sm w-full"
           style={{ borderColor: `${exp.accent}35` }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={false}
+          animate={idx === active ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.4 }}
         >
           <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{ background: `radial-gradient(ellipse 80% 60% at 100% 0%, ${exp.accent}10 0%, transparent 65%)` }} />
@@ -203,7 +192,7 @@ const CircularTimeline = () => {
               </span>
               <p className="text-gray-500 text-xs tracking-widest uppercase">{exp.period}</p>
             </div>
-            <h3 className="text-white font-black text-lg md:text-xl leading-tight mb-1">{exp.title}</h3>
+            <h4 className="text-white font-black text-lg md:text-xl leading-tight mb-1">{exp.title}</h4>
             <p className="font-semibold text-sm mb-1" style={{ color: exp.accent }}>{exp.company}</p>
             <p className="text-gray-500 text-xs mb-4">{exp.location}</p>
             <div className="w-full h-px bg-white/5 mb-4" />
@@ -216,6 +205,8 @@ const CircularTimeline = () => {
             </div>
           </div>
         </motion.div>
+        ))}
+        </div>
       </div>
     </div>
   );
@@ -223,7 +214,7 @@ const CircularTimeline = () => {
 
 export const About = () => {
   return (
-    <section id="about" className="relative overflow-hidden bg-black">
+    <section id="about" aria-label="About Sunith Ramachandra" className="relative overflow-hidden bg-black">
       <motion.div
         className="absolute inset-0"
         animate={{
@@ -241,6 +232,7 @@ export const About = () => {
 
         <div className="max-w-7xl mx-auto px-6 pt-20 md:pt-28 pb-12 md:pb-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div>
+            <h2 className="text-xs text-cyan-400 tracking-[0.3em] uppercase mb-4">Who is Sunith Ramachandra?</h2>
             <AnimatedCard direction="up" delay={0}>
               <p className="text-2xl md:text-3xl lg:text-4xl font-light text-white leading-snug">I am Sunith Ramachandra,</p>
               <p className="text-2xl md:text-3xl lg:text-4xl font-light text-white leading-snug">I build <span className="italic text-cyan-400">intelligent</span></p>
@@ -249,9 +241,9 @@ export const About = () => {
             </AnimatedCard>
             <AnimatedCard direction="fade" delay={0.15}>
               <p className="mt-5 text-sm text-gray-300 leading-relaxed max-w-lg">
-                Over 7+ years helping B2B, B2C & D2C brands get discovered in Google Search and AI platforms like Google AI Overviews, ChatGPT & Perplexity — through technical SEO, AI-ready content, and scalable automation systems.
+                I&apos;m a Senior AEO Lead at Zensciences in Bengaluru with 7+ years in SEO. I help B2B, B2C and D2C brands get found and cited in Google Search and in AI answers from Google AI Overviews, ChatGPT and Perplexity, through technical SEO, AI-ready content and scalable automation systems.
               </p>
-              <p className="mt-3 text-xs text-gray-500 tracking-[0.15em] uppercase">SEO / AI AUTOMATION / CONTENT STRATEGY / PERFORMANCE MARKETING</p>
+              <p className="mt-3 text-xs text-gray-500 tracking-[0.15em] uppercase">AEO / GEO / TECHNICAL SEO / AI AUTOMATION / CONTENT STRATEGY</p>
               <motion.a
                 href="https://www.linkedin.com/in/sunith-ramachandra/"
                 target="_blank"
@@ -283,7 +275,7 @@ export const About = () => {
 
         <AnimatedCard direction="fade" delay={0}>
           <div className="max-w-7xl mx-auto px-6 mb-4 flex items-center justify-between">
-            <p className="text-xs text-gray-400 tracking-[0.3em] uppercase">What I Do</p>
+            <h3 className="text-xs text-gray-400 tracking-[0.3em] uppercase">What results has Sunith delivered?</h3>
             <p className="text-xs text-gray-500 hidden md:block">Hover to pause</p>
           </div>
           <CarouselTrack />
@@ -296,7 +288,7 @@ export const About = () => {
         <div className="max-w-7xl mx-auto px-6 pb-20 md:pb-28 grid md:grid-cols-3 gap-8 mt-8">
           <div>
             <AnimatedCard direction="fade" delay={0}>
-              <p className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">Education</p>
+              <h3 className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">What is Sunith&apos;s education?</h3>
             </AnimatedCard>
             <div className="space-y-4">
               {education.map((e, i) => (
@@ -313,7 +305,7 @@ export const About = () => {
 
           <div>
             <AnimatedCard direction="fade" delay={0.1}>
-              <p className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">Certifications</p>
+              <h3 className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">Which certifications does Sunith hold?</h3>
             </AnimatedCard>
             <div className="space-y-4">
               {certifications.map((c, i) => (
@@ -329,7 +321,7 @@ export const About = () => {
 
           <div>
             <AnimatedCard direction="fade" delay={0.2}>
-              <p className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">Top Skills</p>
+              <h3 className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-5">What are Sunith&apos;s top skills?</h3>
             </AnimatedCard>
             <div className="flex flex-wrap gap-2">
               {skills.map((s, i) => (

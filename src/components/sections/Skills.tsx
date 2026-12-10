@@ -31,7 +31,8 @@ export const Skills = () => {
     <Section id="skills" className="py-24 bg-black/30 border-y border-white/5 max-w-none w-full px-0 sm:px-6">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-4">Core <span className="text-gradient">Competencies</span></h2>
+          <h2 className="text-xs text-gray-400 tracking-[0.3em] uppercase mb-4">What are Sunith&apos;s core competencies?</h2>
+          <p className="text-3xl md:text-5xl font-bold tracking-tighter mb-4">Core <span className="text-gradient">Competencies</span></p>
           <p className="text-white/60 max-w-xl mx-auto">The foundational skills that power the growth systems I build.</p>
         </div>
         

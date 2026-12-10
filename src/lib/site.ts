@@ -1,3 +1,5 @@
+import { certifications } from "@/lib/profile-data";
+
 // Single source of truth for who Sunith is. Used by metadata, JSON-LD,
 // llms.txt, the blog author box and the RSS feed — update here and it
 // changes everywhere, so AI engines see one consistent entity.
@@ -57,6 +59,13 @@ export function personJsonLd() {
     description: person.shortBio,
     email: `mailto:${person.email}`,
     worksFor: { "@type": "Organization", name: person.employer.name, url: person.employer.url },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: person.jobTitle,
+      occupationLocation: { "@type": "City", name: person.location.city },
+      skills: person.knowsAbout.join(", "),
+    },
+    hasCredential: certifications.map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
     address: {
       "@type": "PostalAddress",
       addressLocality: person.location.city,
